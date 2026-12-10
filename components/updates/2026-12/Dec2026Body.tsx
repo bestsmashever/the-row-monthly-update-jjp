@@ -4,7 +4,7 @@ import RetailDestination from '@/components/RetailDestination'
 import RetailCorePhasing from '@/components/RetailCorePhasing'
 import RetailCoreRendering from '@/components/RetailCoreRendering'
 import MarketFundamentals, { type CompanySection } from '@/components/MarketFundamentals'
-import DebtMapSequence from '@/components/updates/2026-07/DebtMapSequence'
+import DebtMapStages from '@/components/updates/2026-12/DebtMapStages'
 import LandPipelineMap from '@/components/updates/2026-12/LandPipelineMap'
 import theRowIcsc1Image from '@/public/The Row_ICSC_1.jpg'
 import theRowIcsc2Image from '@/public/The Row_ICSC_2.jpg'
@@ -231,9 +231,9 @@ export default function Dec2026Body() {
             </li>
           </ul>
         }
-        amazonSectionTitle="Debt After the Land Sales (Illustrative)"
+        amazonSectionTitle="Debt After Each Closing"
         debtMapTone="neutral"
-        debtMapSequenceContent={<DebtMapSequence />}
+        debtMapSequenceContent={<DebtMapStages />}
         showMasterPlanHeading={false}
         austinEnergySubstationText="Austin Energy sent its initial offer package on 10/15 and its final offer package on 11/19. AE calls the final offer a procedural step and has invited further price discussions, which we expect over the next two weeks. Once price is agreed, AE expects to close in about 90 days."
         block2RetailImages={[
