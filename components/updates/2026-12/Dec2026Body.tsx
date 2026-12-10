@@ -16,6 +16,10 @@ import austinSurfClubImage from '@/public/Austin Surf Club.jpg'
 import samsungPlantTaylorImage from '@/public/Samsung Plant Taylor.png'
 import spaceXTerafabImage from '@/public/SpaceX Terafab Official Rendering.jpg'
 import submarketImage from '@/public/Submarket.jpg'
+import austinSupplyDemandImage from '@/public/market/austin-supply-demand.jpg'
+import texasManufacturingImage from '@/public/market/texas-manufacturing-build-out.jpg'
+import texasRankImage from '@/public/market/texas-vs-other-states.jpg'
+import Image from 'next/image'
 import teslaOptimusImage from '@/public/Tesla Optimus.jpg'
 
 const DEC_2026_MARKET_SECTIONS: CompanySection[] = [
@@ -26,9 +30,9 @@ const DEC_2026_MARKET_SECTIONS: CompanySection[] = [
         title: 'Absorption Is Outrunning New Supply',
         emoji: '📈',
         paragraphs: [
-          'Cushman & Wakefield reports Austin multifamily vacancy at 9.0% in Q3 2026, down 80 bps from Q2 and 100 bps from a year earlier. Net absorption was 6,585 units against 5,245 units delivered, and year-to-date absorption of 17,952 units is 5.1% ahead of last year.',
-          'Effective rents averaged $1,415 per unit ($1.60 psf), down 1.9% year over year, the smallest decline since rent growth turned negative in Q2 2023. MMG puts occupancy at 90.9% and expects rents to turn positive in 2027.',
-          'Units under construction fell to 13,543, down 32% year over year, so fewer new units will compete for renters over the next two years. Del Via is leasing in this market at about $1,676 per unit.',
+          'CoStar shows Austin renters absorbed 7,167 more units than were delivered over the past four quarters (4Q25 to 3Q26), lifting occupancy 267 bps year over year to 88.4%. In 3Q26 alone, 7,133 units were absorbed against 5,214 delivered.',
+          'Asking rent was $1,561 per unit in 3Q26, roughly flat with $1,566 a year earlier, and MMG expects rents to turn positive in 2027.',
+          'The pipeline is shrinking: Cushman & Wakefield counts 13,543 units under construction, down 32% year over year. Del Via is leasing in this market at about $1,676 per unit.',
         ],
         images: [{ src: submarketImage, alt: 'Austin submarket map' }],
       },
@@ -304,27 +308,64 @@ export default function Dec2026Body() {
         beforeAustinMarketContent={
           <>
             <p className="report-lede market-lede">
-              Austin multifamily is past the supply peak. In Q3 2026 the metro
-              absorbed more units than it delivered, vacancy fell to a three-year
-              low, and the yearly rent decline was the smallest since 2023. The
-              pipeline is shrinking, and new chip and robotics capacity east and
-              north of the city continues to add employers.
+              Austin multifamily is past the supply peak: over the past four quarters
+              renters absorbed 7,167 more units than were delivered, occupancy reached
+              its highest level in three years, and the construction pipeline is
+              shrinking. Statewide, Texas leads all 50 states in new manufacturing
+              investment, and much of it is chip capacity around Austin.
             </p>
 
             <div id="key-indicators" className="scroll-mt-24" />
             <h4 className="report-subtitle report-subtitle--compact">Key Indicators</h4>
 
             <div className="market-indicator-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-              <KeyIndicatorCard value="9.0%" label="Austin MF vacancy, Q3 2026" context="Down 100 bps YoY (Cushman & Wakefield)" />
-              <KeyIndicatorCard value="6,585" label="Q3 net absorption (units)" context="vs. 5,245 units delivered (Cushman & Wakefield)" />
+              <KeyIndicatorCard value="88.4%" label="Austin MF occupancy, 3Q26" context="Up 267 bps YoY, incl. lease-up (CoStar)" />
+              <KeyIndicatorCard value="+7,167" label="Units absorbed over delivered" context="4Q25 to 3Q26 (CoStar)" />
               <KeyIndicatorCard value="13,543" label="Units under construction" context="Down 32% YoY (Cushman & Wakefield)" />
-              <KeyIndicatorCard value="-1.9%" label="Effective rent, YoY" context="$1,415/unit; smallest decline since Q2 2023" />
-              <KeyIndicatorCard value="15,100" label="Jobs added, 12 mo. to Sep 2026" context="Unemployment 3.7% (Opportunity Austin)" />
+              <KeyIndicatorCard value="#1" label="Texas among 50 states" context="$192.9B new manufacturing investment since 2021" />
+              <KeyIndicatorCard value="15,100" label="Austin jobs added, 12 mo. to Sep 2026" context="Unemployment 3.7% (Opportunity Austin)" />
               <KeyIndicatorCard value="26 gates" label="AUS Concourse B" context="Backed by a $90M FAA grant (June 2026)" />
             </div>
+
+            <h4 className="report-subtitle mt-8">Austin Supply and Demand</h4>
+            <figure className="market-figure">
+              <Image
+                src={austinSupplyDemandImage}
+                alt="Austin multifamily net delivered and absorbed units by quarter with occupancy, 3Q23 to 3Q26, and the last five quarters"
+                sizes="(min-width: 1280px) 1080px, (min-width: 1024px) 75vw, 100vw"
+                className="h-auto w-full"
+                loading="lazy"
+              />
+              <figcaption>Source: CoStar, Austin market, all classes, 3Q23 to 3Q26. Occupancy includes lease-up; rent is monthly asking per unit; units are net.</figcaption>
+            </figure>
+
+            <h4 className="report-subtitle">Texas Manufacturing Build-Out</h4>
+            <figure className="market-figure">
+              <Image
+                src={texasManufacturingImage}
+                alt="Map of new Texas manufacturing plants since 2021 with jobs, plants and announced investment by status and sector"
+                sizes="(min-width: 1280px) 1080px, (min-width: 1024px) 75vw, 100vw"
+                className="h-auto w-full"
+                loading="lazy"
+              />
+              <figcaption>Source: US Factory Map new-plant tracker, Nov. 11, 2026; SpaceX Terafab counted at SpaceX&apos;s $100B (Nov. 12, 2026; tracker $16.8B); others as labelled.</figcaption>
+            </figure>
+
+            <h4 className="report-subtitle">Texas vs. Other States</h4>
+            <figure className="market-figure">
+              <Image
+                src={texasRankImage}
+                alt="Texas ranks first of 50 states for new manufacturing investment since 2021; top 15 states table"
+                sizes="(min-width: 1280px) 1080px, (min-width: 1024px) 75vw, 100vw"
+                className="h-auto w-full"
+                loading="lazy"
+              />
+              <figcaption>Source: US Factory Map new-plant tracker, Nov. 11, 2026, all states; Terafab at SpaceX&apos;s $100B.</figcaption>
+            </figure>
             <p className="market-source-note">
-              Sources: Cushman &amp; Wakefield Austin Multifamily MarketBeat Q3 2026;
-              MMG Austin Q3 2026 Market Report; Opportunity Austin Monthly Economic
+              Sources: CoStar Austin market, all classes (3Q26); Cushman &amp; Wakefield
+              Austin Multifamily MarketBeat Q3 2026; MMG Austin Q3 2026 Market Report;
+              US Factory Map new-plant tracker (Nov. 11, 2026); Opportunity Austin Monthly Economic
               Indicators (Nov. 12, 2026); Seoul Economic Daily (Sep. 16, 2026); Tesla
               Q3 2026 earnings call (Oct. 21, 2026); City of Austin; Office of the
               Texas Governor. Broker figures differ by market definition.

@@ -2169,3 +2169,25 @@
     }
   }
 }
+
+@layer components {
+  .market-figure {
+    margin: 0 0 28px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e1e6ee;
+    border-radius: 12px;
+  }
+
+  .market-figure img {
+    display: block;
+  }
+
+  .market-figure figcaption {
+    padding: 8px 14px 10px;
+    color: #6b7280;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    border-top: 1px solid #e1e6ee;
+  }
+}
