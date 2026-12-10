@@ -4,6 +4,7 @@ import { IBM_Plex_Sans } from 'next/font/google'
 
 type MonthlyUpdateShellProps = {
   headerTitle: string
+  reportPeriod?: string
   children: React.ReactNode
   theme?: 'default' | 'agora'
   sideNav?: React.ReactNode
@@ -16,6 +17,7 @@ const plexSans = IBM_Plex_Sans({
 
 export default function MonthlyUpdateShell({
   headerTitle,
+  reportPeriod,
   children,
   theme = 'default',
   sideNav,
@@ -33,7 +35,7 @@ export default function MonthlyUpdateShell({
           ) : null}
 
           <div className="agora-document min-w-0">
-            <Header title={headerTitle} theme="agora" />
+            <Header title={headerTitle} theme="agora" reportPeriod={reportPeriod} />
             <div id="top" className="scroll-mt-24" />
             {sideNav ? <div className="agora-mobile-nav lg:hidden">{sideNav}</div> : null}
             <main className="agora-content">{children}</main>

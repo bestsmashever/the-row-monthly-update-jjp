@@ -1,6 +1,8 @@
 type HeaderProps = {
   title?: string
   theme?: 'default' | 'agora'
+  /** Shown on the right; when omitted it is read from the end of the title. */
+  reportPeriod?: string
 }
 
 function getReportPeriod(title: string) {
@@ -11,9 +13,10 @@ function getReportPeriod(title: string) {
 export default function Header({
   title = 'The Row Monthly Update - Dec 2025',
   theme = 'default',
+  reportPeriod: reportPeriodProp,
 }: HeaderProps) {
   if (theme === 'agora') {
-    const reportPeriod = getReportPeriod(title)
+    const reportPeriod = reportPeriodProp ?? getReportPeriod(title)
 
     return (
       <header className="site-header site-header--agora">

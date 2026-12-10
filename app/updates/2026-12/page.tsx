@@ -39,7 +39,8 @@ export default function Dec2026UpdatePage() {
   return (
     <MonthlyUpdateShell
       theme="agora"
-      headerTitle="The Row Market Update - December 2026"
+      headerTitle="Monthly Market Update"
+      reportPeriod="December 2026"
       sideNav={
         <SectionNav
           sections={sections}

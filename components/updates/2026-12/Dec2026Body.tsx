@@ -144,7 +144,7 @@ function ExecutiveSummary() {
   return (
     <section className="dec-summary" aria-label="Executive summary">
       <header className="dec-summary-head">
-        <p className="dec-summary-eyebrow">December 2026 at a glance</p>
+        <p className="dec-summary-eyebrow">At a glance</p>
         <h2>Two Amazon closings this month; Block 1, Block 2 and Austin Energy follow.</h2>
       </header>
       <div className="dec-summary-grid">
