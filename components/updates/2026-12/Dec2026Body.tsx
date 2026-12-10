@@ -12,7 +12,6 @@ import theRowIcsc3Image from '@/public/The Row_ICSC_3.jpg'
 import block2LeasePlanImage from '@/public/Block 2 Lease Plan_2026.11.16.jpg'
 import FilmGallery from '@/components/updates/2026-12/FilmGallery'
 import abiaImage from '@/public/ABIA.png'
-import austinSurfClubImage from '@/public/Austin Surf Club.jpg'
 import samsungPlantTaylorImage from '@/public/Samsung Plant Taylor.png'
 import spaceXTerafabImage from '@/public/SpaceX Terafab Official Rendering.jpg'
 import submarketImage from '@/public/Submarket.jpg'
@@ -81,19 +80,6 @@ const DEC_2026_MARKET_SECTIONS: CompanySection[] = [
           'In June 2026 the FAA awarded AUS a $90 million grant for Concourse B, the largest competitive grant in the airport\'s history. Southwest is also adding a full crew base at AUS with 2,000 new jobs. The airport is about 4 miles from The Row.',
         ],
         images: [{ src: abiaImage, alt: 'Austin-Bergstrom International Airport' }],
-      },
-    ],
-  },
-  {
-    heading: 'Austin Surf Club',
-    cards: [
-      {
-        title: 'Lifestyle-Led Residential Demand Near Del Valle',
-        paragraphs: [
-          'Discovery Land Company describes Austin Surf Club as a Kelly Slater partnership built around a roughly 2,200-foot surf basin and private-club residential amenities, about 3 to 5 miles from The Row.',
-          'Third-party reporting indicates more than 140 residential units and strong private membership demand; we treat pricing and buyer details as market color rather than underwriting-grade evidence.',
-        ],
-        images: [{ src: austinSurfClubImage, alt: 'Austin Surf Club' }],
       },
     ],
   },
