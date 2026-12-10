@@ -44,7 +44,7 @@ const DEC_2026_MARKET_SECTIONS: CompanySection[] = [
         title: 'Samsung Taylor Starts Trial Runs Of Tesla AI5 Chips',
         emoji: '🧪',
         paragraphs: [
-          "In mid-September 2026, Seoul Economic Daily reported that Samsung had started trial production of Tesla's AI chips at its Taylor fab.",
+          "In mid-September 2026, Seoul Economic Daily reported that Samsung had started trial production of Tesla's AI5 chips at its Taylor fab, with the plant running at close to 30% utilization. That is the latest public update.",
           'Samsung plans to finish mass-production verification by year-end and begin full-scale supply in 2027. That would move the Taylor campus from construction into a running fab with a growing local workforce.',
         ],
         images: [{ src: samsungPlantTaylorImage, alt: 'Samsung Plant Taylor' }],
@@ -54,7 +54,7 @@ const DEC_2026_MARKET_SECTIONS: CompanySection[] = [
         emoji: '🤖',
         paragraphs: [
           "On Tesla's Q3 2026 earnings call (October 21), the CFO said Tesla has started building an Optimus humanoid-robot factory in Austin, with much higher output than the Fremont line. Tesla did not give a capacity or an opening date.",
-          'Giga Texas, about 10 miles from The Row along SH 130, remains the largest employment anchor in eastern Travis County.',
+          'By late November, crews were setting the foundations for the Giga Presses that will make Optimus parts (Tesla Oracle, Nov. 27). Giga Texas sits across SH 130 from The Row, about 2 miles away, and remains the largest employer in eastern Travis County.',
         ],
         images: [{ src: teslaOptimusImage, alt: 'Tesla Optimus Robot' }],
       },
@@ -62,8 +62,8 @@ const DEC_2026_MARKET_SECTIONS: CompanySection[] = [
         title: "SpaceX Terafab And Arm Extend The Region's Chip Cluster",
         emoji: '🚀',
         paragraphs: [
-          'On August 6, 2026, SpaceX announced Terafab, a semiconductor fab in Grimes County with more than $16.8 billion of first-phase investment and 3,000 jobs. It is outside the Austin commuter market, but it deepens the Texas chip supply chain.',
-          'Closer to home, Arm is adding a semiconductor lab to its Austin campus (more than 320 jobs, $71 million), and SpaceX is expanding advanced packaging in Bastrop (more than 400 jobs, $280 million).',
+          'SpaceX announced Terafab in Grimes County on August 6, 2026: more than $16.8 billion and 3,000 jobs in the first phase, and SpaceX says the full build-out could exceed $100 billion over time. Its construction window opened on December 1, 2026. It is outside the Austin commuter market, but it deepens the Texas chip supply chain.',
+          'Closer to home, Arm announced a semiconductor lab at its Austin campus in February 2026 (more than 320 jobs, $71 million), and SpaceX is expanding advanced packaging in Bastrop (more than 400 jobs, $280 million), both backed by Texas Semiconductor Innovation Fund grants.',
         ],
         images: [{ src: spaceXTerafabImage, alt: 'Official rendering of the SpaceX Terafab campus' }],
       },
@@ -73,11 +73,11 @@ const DEC_2026_MARKET_SECTIONS: CompanySection[] = [
     heading: 'Aviation & Civic Infrastructure',
     cards: [
       {
-        title: 'AUS Concourse B Moves Toward Construction',
+        title: 'AUS Concourse B Is Funded And In Design',
         emoji: '🛫',
         paragraphs: [
-          'Concourse B is the centerpiece of the multi-billion-dollar Journey With AUS program: 26 gates, with 18 for Southwest, 5 for United and 3 common-use domestic gates. The airline agreements that fund it took effect on January 1, 2026.',
-          'In June 2026 the FAA awarded AUS a $90 million grant for Concourse B, the largest competitive grant in the airport\'s history. Southwest is also adding a full crew base at AUS with 2,000 new jobs. The airport is about 4 miles from The Row.',
+          'Concourse B is the centerpiece of the multi-billion-dollar Journey With AUS program: 26 gates, with 18 for Southwest, 5 for United and 3 common-use domestic gates. The airline agreements that fund it took effect on January 1, 2026. The City lists it in design, with opening in the early 2030s once the South Terminal is removed.',
+          'In June 2026 the FAA awarded AUS a $90 million grant for Concourse B, the largest competitive grant in the airport\'s history. Southwest\'s new AUS crew base was set to open in March 2026 with about 985 pilots and flight attendants and to reach about 2,000 employees by mid-2027. The terminal is about 2 miles from The Row.',
         ],
         images: [{ src: abiaImage, alt: 'Austin-Bergstrom International Airport' }],
       },
@@ -310,7 +310,7 @@ export default function Dec2026Body() {
               <KeyIndicatorCard value="13,543" label="Units under construction" context="Down 32% YoY (Cushman & Wakefield)" />
               <KeyIndicatorCard value="#1" label="Texas among 50 states" context="$192.9B new manufacturing investment since 2021" />
               <KeyIndicatorCard value="15,100" label="Austin jobs added, 12 mo. to Sep 2026" context="Unemployment 3.7% (Opportunity Austin)" />
-              <KeyIndicatorCard value="26 gates" label="AUS Concourse B" context="Backed by a $90M FAA grant (June 2026)" />
+              <KeyIndicatorCard value="26 gates" label="AUS Concourse B" context="$90M FAA grant (June 2026); in design" />
             </div>
 
             <h4 className="report-subtitle mt-8">Austin Supply and Demand</h4>
@@ -353,8 +353,10 @@ export default function Dec2026Body() {
               Austin Multifamily MarketBeat Q3 2026; MMG Austin Q3 2026 Market Report;
               US Factory Map new-plant tracker (Nov. 11, 2026); Opportunity Austin Monthly Economic
               Indicators (Nov. 12, 2026); Seoul Economic Daily (Sep. 16, 2026); Tesla
-              Q3 2026 earnings call (Oct. 21, 2026); City of Austin; Office of the
-              Texas Governor. Broker figures differ by market definition.
+              Q3 2026 earnings call (Oct. 21, 2026); Tesla Oracle (Nov. 27, 2026); Grimes
+              County / KXXV (Dec. 2026); City of Austin, Journey With AUS; Southwest
+              Airlines; Office of the Texas Governor. Distances are straight-line from
+              The Row. Checked against the latest public reports on Dec. 9, 2026.
             </p>
           </>
         }
