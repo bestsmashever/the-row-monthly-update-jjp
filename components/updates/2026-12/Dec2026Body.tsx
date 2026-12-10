@@ -114,48 +114,63 @@ function KeyIndicatorCard({
 }
 
 function ExecutiveSummary() {
-  const summaryItems = [
+  const items = [
     {
       label: 'Amazon Closings',
-      value: '12/15 · 12/30',
-      detail:
-        'Amazon 1.0 (53 ac) targeted for 12/15 with the Prosperity refinance; Amazon 2.0 (25 ac) for 12/30.',
+      value: '12/15 & 12/30',
+      detail: '53 ac (1.0) with the Prosperity refinance, then 25 ac (2.0)',
+      status: 'Targeted',
+      accent: '#c9973f',
     },
     {
       label: 'Block 1 Repurchase',
       value: '$11.3M',
-      detail:
-        'Funded by a $7.36M Prosperity Bank loan and about $5M of equity, which we are raising now.',
+      detail: '$7.36M Prosperity loan + ~$5M equity',
+      status: 'Raising equity',
+      accent: '#3f6fa3',
     },
     {
-      label: 'Austin Energy',
-      value: 'Negotiating',
-      detail:
-        'Final offer package received 11/19; price talks under way. AE expects to close about 90 days after price is agreed.',
+      label: 'Austin Energy Sale',
+      value: '~90 days',
+      detail: 'to close once price is agreed; final offer received 11/19',
+      status: 'Negotiating',
+      accent: '#4f8a5b',
     },
     {
-      label: 'Del Via',
+      label: 'Del Via Leased',
       value: '84.36%',
-      detail: 'Leased as of 12/6/2026 (occupied 80.78%), up from 71.33% leased on 8/2.',
+      detail: 'Occupied 80.78% as of 12/6; up from 71.33% leased on 8/2',
+      status: 'Lease-up',
+      accent: '#1d2a44',
+      progress: { leased: 84.36, occupied: 80.78 },
     },
   ]
 
   return (
-    <section className="executive-summary" aria-label="Executive summary">
-      <div className="executive-summary-copy">
-        <h2>December Executive Summary</h2>
-        <p>
-          The two Amazon closings are set for 12/15 and 12/30. After they close, the
-          focus moves to the Block 1 repurchase, Block 2 capitalization and the
-          Austin Energy sale.
-        </p>
-      </div>
-      <div className="executive-summary-grid">
-        {summaryItems.map(({ detail, label, value }) => (
-          <div key={label} className="executive-summary-card">
-            <div className="summary-label">{label}</div>
-            <div className="summary-value">{value}</div>
-            <p>{detail}</p>
+    <section className="dec-summary" aria-label="Executive summary">
+      <header className="dec-summary-head">
+        <p className="dec-summary-eyebrow">December 2026 at a glance</p>
+        <h2>Two Amazon closings this month; Block 1, Block 2 and Austin Energy follow.</h2>
+      </header>
+      <div className="dec-summary-grid">
+        {items.map(({ accent, detail, label, progress, status, value }) => (
+          <div key={label} className="dec-summary-card" style={{ borderTopColor: accent }}>
+            <span className="dec-summary-label">{label}</span>
+            <div className="dec-summary-value">{value}</div>
+            {progress ? (
+              <div
+                className="dec-summary-bar"
+                role="img"
+                aria-label={`Leased ${progress.leased}%, occupied ${progress.occupied}%`}
+              >
+                <span className="dec-summary-bar-leased" style={{ width: `${progress.leased}%` }} />
+                <span className="dec-summary-bar-occupied" style={{ width: `${progress.occupied}%` }} />
+              </div>
+            ) : null}
+            <p className="dec-summary-detail">{detail}</p>
+            <span className="dec-summary-chip" style={{ color: accent, borderColor: accent }}>
+              {status}
+            </span>
           </div>
         ))}
       </div>
