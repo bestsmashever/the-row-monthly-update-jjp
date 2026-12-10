@@ -1375,3 +1375,149 @@
     border-bottom-width: 3px;
   }
 }
+
+/* December 2026: three.js land pipeline */
+@layer components {
+  .land-3d {
+    overflow: hidden;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #e1e6ee;
+  }
+
+  .land-3d-stage {
+    position: relative;
+    height: clamp(300px, 46vw, 460px);
+    background: radial-gradient(ellipse at 50% 30%, #23365a 0%, #101827 70%);
+    touch-action: pan-y;
+  }
+
+  .land-3d-stage canvas {
+    display: block;
+    cursor: grab;
+  }
+
+  .land-3d-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 8px;
+    color: #ffffff;
+    white-space: nowrap;
+    pointer-events: none;
+    background: rgba(16, 24, 39, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    transition: background 0.2s, border-color 0.2s;
+    will-change: transform;
+  }
+
+  .land-3d-label.is-active {
+    background: rgba(125, 78, 34, 0.92);
+    border-color: #d9b56f;
+  }
+
+  .land-3d-label-acres {
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .land-3d-label-name {
+    font-size: 0.66rem;
+    color: #d7dee9;
+  }
+
+  .land-3d-hint {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    font-size: 0.7rem;
+    color: #9fb0c8;
+    pointer-events: none;
+  }
+
+  .land-3d-fallback {
+    padding: 24px;
+    color: #d7dee9;
+  }
+
+  .land-3d-table-wrap {
+    overflow-x: auto;
+  }
+
+  .land-3d-table {
+    width: 100%;
+    min-width: 520px;
+    font-size: 0.88rem;
+    border-collapse: collapse;
+  }
+
+  .land-3d-table th,
+  .land-3d-table td {
+    padding: 9px 14px;
+    text-align: left;
+    border-top: 1px solid #e1e6ee;
+  }
+
+  .land-3d-table thead th {
+    color: #6b7280;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: #f5f6f8;
+    border-top: none;
+  }
+
+  .land-3d-table tbody th,
+  .land-3d-table tbody td {
+    color: #101827;
+    letter-spacing: normal;
+    text-transform: none;
+    background: transparent;
+  }
+
+  .land-3d-table tbody th {
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .land-3d-table tbody tr.is-active {
+    background: #fbf6ec;
+  }
+
+  .land-3d-swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 8px;
+    border-radius: 2px;
+    vertical-align: baseline;
+  }
+
+  .land-3d-note {
+    color: #6b7280;
+    font-size: 0.78rem;
+  }
+
+  .land-3d-footnote {
+    padding: 8px 14px 12px;
+    color: #6b7280;
+    font-size: 0.75rem;
+    border-top: 1px solid #e1e6ee;
+  }
+
+  @media (max-width: 640px) {
+    .land-3d-label-name {
+      display: none;
+    }
+
+    .land-3d-table th,
+    .land-3d-table td {
+      padding: 8px 10px;
+    }
+  }
+}

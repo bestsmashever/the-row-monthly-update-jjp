@@ -7,6 +7,7 @@ export type MonthlyUpdate = {
 
 // Keep this list in reverse-chronological order (latest first).
 export const MONTHLY_UPDATES: MonthlyUpdate[] = [
+  { id: '2026-12', label: 'Dec 2026', href: '/updates/2026-12' },
   { id: '2026-07', label: 'Jul 2026', href: '/updates/2026-07' },
   { id: '2026-06', label: 'Jun 2026', href: '/updates/2026-06' },
   { id: '2026-05', label: 'May 2026', href: '/updates/2026-05' },
