@@ -5,13 +5,12 @@ import RetailCorePhasing from '@/components/RetailCorePhasing'
 import RetailCoreRendering from '@/components/RetailCoreRendering'
 import MarketFundamentals, { type CompanySection } from '@/components/MarketFundamentals'
 import DebtMapSequence from '@/components/updates/2026-07/DebtMapSequence'
-import LandPipeline3D from '@/components/updates/2026-12/LandPipeline3D'
-import amazonAndAeMapImage from '@/public/Amazon and AE Map_May 2026.jpg'
-import rowDebtMapImage from '@/public/The Row Debt Map.jpg'
+import LandPipelineMap from '@/components/updates/2026-12/LandPipelineMap'
 import theRowIcsc1Image from '@/public/The Row_ICSC_1.jpg'
 import theRowIcsc2Image from '@/public/The Row_ICSC_2.jpg'
 import theRowIcsc3Image from '@/public/The Row_ICSC_3.jpg'
-import theRowIcsc4Image from '@/public/The Row_ICSC_4.jpg'
+import block2LeasePlanImage from '@/public/Block 2 Lease Plan_2026.11.16.jpg'
+import FilmGallery from '@/components/updates/2026-12/FilmGallery'
 import abiaImage from '@/public/ABIA.png'
 import austinSurfClubImage from '@/public/Austin Surf Club.jpg'
 import samsungPlantTaylorImage from '@/public/Samsung Plant Taylor.png'
@@ -169,10 +168,10 @@ export default function Dec2026Body() {
     <>
       <ExecutiveSummary />
 
-      <div id="land-pipeline-3d" className="scroll-mt-24" />
+      <div id="land-pipeline" className="scroll-mt-24" />
       <section className="mb-8 sm:mb-10 md:mb-12">
-        <h3 className="section-title">Land Pipeline in 3D</h3>
-        <LandPipeline3D />
+        <h3 className="section-title">Land Pipeline &amp; Closing Timeline</h3>
+        <LandPipelineMap />
       </section>
 
       <InvestmentThesis
@@ -217,13 +216,8 @@ export default function Dec2026Body() {
             </li>
           </ul>
         }
-        amazonSectionTitle="Potential Land Sales"
-        amazonHeroImage={amazonAndAeMapImage}
-        amazonHeroAlt="Amazon and Austin Energy Map"
+        amazonSectionTitle="Debt After the Land Sales (Illustrative)"
         debtMapTone="neutral"
-        debtMapPrimaryTitle="Debt Position Before the Amazon Closings"
-        debtMapPrimaryImage={rowDebtMapImage}
-        debtMapPrimaryAlt="The Row Debt Map"
         debtMapSequenceContent={<DebtMapSequence />}
         showMasterPlanHeading={false}
         austinEnergySubstationText="Austin Energy sent its initial offer package on 10/15 and its final offer package on 11/19. AE calls the final offer a procedural step and has invited further price discussions, which we expect over the next two weeks. Once price is agreed, AE expects to close in about 90 days."
@@ -231,9 +225,11 @@ export default function Dec2026Body() {
           { src: theRowIcsc1Image, alt: 'The Row ICSC 1' },
           { src: theRowIcsc2Image, alt: 'The Row ICSC 2' },
           { src: theRowIcsc3Image, alt: 'The Row ICSC 3' },
-          { src: theRowIcsc4Image, alt: 'The Row ICSC 4' },
         ]}
         block2RetailTitle="Block 2 & Block 1 Retail"
+        block2RetailMainImage={{ src: block2LeasePlanImage, alt: 'Block 2 retail lease plan, November 16, 2026' }}
+        hideAmazonHero
+        hideDebtMapPrimary
         retailCoreMasterPlanContent={
           <>
             <strong>Debt:</strong> The Prosperity refinance is set to close with
@@ -255,6 +251,12 @@ export default function Dec2026Body() {
         delViaSummaryLabel="Del Via Lease-Up "
         delViaSummaryText="As of 12/6/2026, Occupied 80.78% | Leased 84.36%; Market Rent: $2.04/sf | $1,676/unit (Yardi Box Score). Leased is up from 71.33% on 8/2/2026."
       />
+
+      <div id="3d-films" className="scroll-mt-24" />
+      <section className="mb-8 sm:mb-10 md:mb-12">
+        <h3 className="section-title">3D Films: Blocks 2, 7, 3 and 1</h3>
+        <FilmGallery />
+      </section>
 
       <div id="retail-core-master-plan" className="scroll-mt-24" />
       <section className="mb-8 sm:mb-10 md:mb-12">

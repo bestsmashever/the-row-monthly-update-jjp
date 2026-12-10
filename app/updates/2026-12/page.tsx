@@ -15,10 +15,11 @@ export const metadata: Metadata = {
 
 export default function Dec2026UpdatePage() {
   const sections: NavSection[] = [
-    { id: 'land-pipeline-3d', label: 'Land Pipeline 3D' },
+    { id: 'land-pipeline', label: 'Land Pipeline' },
     { id: 'overview', label: 'Overview' },
-    { id: 'potential-land-sales', label: 'Potential Land Sales' },
+    { id: 'potential-land-sales', label: 'Debt Maps' },
     { id: 'block-2-retail', label: 'Block 2 & Block 1 Retail' },
+    { id: '3d-films', label: '3D Films' },
     { id: 'retail-core-master-plan', label: 'Retail Core & Master Plan' },
     { id: 'del-via-multifamily', label: 'Del Via Multifamily' },
     { id: 'austin-market', label: 'Austin Market' },

@@ -11,11 +11,13 @@ type Block2RetailProps = {
     src: ImageProps['src']
   }>
   title?: string
+  mainImage?: { alt: string; src: ImageProps['src'] }
 }
 
 export default function Block2Retail({
   additionalImages = [],
   title = 'Block 2 Retail',
+  mainImage = { src: block2RetailImage, alt: 'Block 2 Retail' },
 }: Block2RetailProps) {
   return (
     <section className="mb-8 sm:mb-10 md:mb-12">
@@ -23,8 +25,8 @@ export default function Block2Retail({
       
       <ChartContainer className="mb-8">
         <Image
-          src={block2RetailImage}
-          alt="Block 2 Retail"
+          src={mainImage.src}
+          alt={mainImage.alt}
           sizes={FULL_WIDTH_SIZES}
           className="h-auto w-full rounded-lg object-contain"
           loading="lazy"

@@ -1376,73 +1376,214 @@
   }
 }
 
-/* December 2026: three.js land pipeline */
+/* December 2026: land pipeline map + timeline */
 @layer components {
   .land-3d {
+    overflow: hidden;
+  }
+
+  .land-map {
     overflow: hidden;
     border-radius: 12px;
     background: #ffffff;
     border: 1px solid #e1e6ee;
   }
 
-  .land-3d-stage {
+  .land-map-stage {
     position: relative;
-    height: clamp(300px, 46vw, 460px);
-    background: radial-gradient(ellipse at 50% 30%, #23365a 0%, #101827 70%);
-    touch-action: pan-y;
+    background: #ffffff;
+    border-bottom: 1px solid #e1e6ee;
   }
 
-  .land-3d-stage canvas {
+  .land-map-base {
     display: block;
-    cursor: grab;
+    width: 100%;
+    height: auto;
   }
 
-  .land-3d-label {
+  .land-map-overlay {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .land-map-parcel {
+    cursor: pointer;
+    outline: none;
+  }
+
+  .land-map-parcel polygon {
+    fill: currentColor;
+    fill-opacity: 0.42;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linejoin: round;
+    transition: fill-opacity 0.2s, stroke-width 0.2s;
+  }
+
+  .land-map-parcel.is-active polygon {
+    fill-opacity: 0.68;
+    stroke-width: 6;
+  }
+
+  .land-map-parcel.is-dim polygon {
+    fill-opacity: 0.16;
+  }
+
+  .land-map-pin {
+    position: absolute;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 4px 8px;
-    color: #ffffff;
+    padding: 4px 9px;
+    color: #101827;
     white-space: nowrap;
     pointer-events: none;
-    background: rgba(16, 24, 39, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 6px;
-    transition: background 0.2s, border-color 0.2s;
-    will-change: transform;
+    background: rgba(255, 255, 255, 0.94);
+    border: 2px solid;
+    border-radius: 7px;
+    box-shadow: 0 4px 12px rgba(16, 24, 39, 0.15);
+    transform: translate(-50%, -50%);
+    transition: transform 0.2s, box-shadow 0.2s;
   }
 
-  .land-3d-label.is-active {
-    background: rgba(125, 78, 34, 0.92);
-    border-color: #d9b56f;
+  .land-map-pin.is-active {
+    transform: translate(-50%, -50%) scale(1.08);
+    box-shadow: 0 8px 20px rgba(16, 24, 39, 0.25);
   }
 
-  .land-3d-label-acres {
+  .land-map-pin-acres {
     font-size: 0.95rem;
     font-weight: 700;
     line-height: 1.1;
   }
 
-  .land-3d-label-name {
+  .land-map-pin-name {
     font-size: 0.66rem;
-    color: #d7dee9;
+    color: #4b5563;
   }
 
-  .land-3d-hint {
+  .land-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+    padding: 18px 14px 6px;
+    list-style: none;
+    position: relative;
+  }
+
+  .land-timeline::before {
+    content: '';
     position: absolute;
-    right: 12px;
-    bottom: 10px;
-    font-size: 0.7rem;
-    color: #9fb0c8;
-    pointer-events: none;
+    top: 31px;
+    left: calc(12.5% + 14px);
+    right: calc(12.5% + 14px);
+    height: 2px;
+    background: #e1e6ee;
   }
 
-  .land-3d-fallback {
-    padding: 24px;
-    color: #d7dee9;
+  .land-timeline li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 8px 12px;
+    text-align: center;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+
+  .land-timeline li.is-active {
+    background: #fbf6ec;
+  }
+
+  .land-timeline-dot {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #e1e6ee;
+  }
+
+  .land-timeline-when {
+    margin-top: 8px;
+    color: #101827;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .land-timeline-what {
+    margin-top: 2px;
+    color: #374151;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .land-timeline-note {
+    margin-top: 4px;
+    color: #6b7280;
+    font-size: 0.74rem;
+    line-height: 1.4;
+  }
+
+  .land-3d-table {
+    border-top: 1px solid #e1e6ee;
+  }
+
+  @media (max-width: 640px) {
+    .land-map-pin {
+      padding: 2px 6px;
+    }
+
+    .land-map-pin-name {
+      display: none;
+    }
+
+    .land-map-pin-acres {
+      font-size: 0.72rem;
+    }
+
+    .land-timeline {
+      grid-template-columns: 1fr;
+      padding: 12px 12px 4px;
+    }
+
+    .land-timeline::before {
+      top: 24px;
+      bottom: 24px;
+      left: 28px;
+      right: auto;
+      width: 2px;
+      height: auto;
+    }
+
+    .land-timeline li {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      align-items: start;
+      text-align: left;
+      padding: 6px 4px;
+    }
+
+    .land-timeline-dot {
+      grid-row: span 3;
+    }
+
+    .land-timeline-when,
+    .land-timeline-what,
+    .land-timeline-note {
+      margin-top: 0;
+      grid-column: 2;
+    }
   }
 
   .land-3d-table-wrap {
@@ -1511,10 +1652,6 @@
   }
 
   @media (max-width: 640px) {
-    .land-3d-label-name {
-      display: none;
-    }
-
     .land-3d-table th,
     .land-3d-table td {
       padding: 8px 10px;
@@ -1528,5 +1665,146 @@
     color: #6b7280;
     font-size: 0.75rem;
     line-height: 1.5;
+  }
+}
+
+/* December 2026: 3D films */
+@layer components {
+  .film-gallery {
+    display: grid;
+    gap: 18px;
+  }
+
+  .film-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .film-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e1e6ee;
+    border-radius: 12px;
+  }
+
+  .film-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #101827;
+  }
+
+  .film-play {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    padding: 0;
+    cursor: pointer;
+    border: 0;
+    background: none;
+  }
+
+  .film-poster,
+  .film-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .film-play::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(16, 24, 39, 0) 55%, rgba(16, 24, 39, 0.45) 100%);
+    transition: background 0.2s;
+  }
+
+  .film-play:hover::after,
+  .film-play:focus-visible::after {
+    background: rgba(16, 24, 39, 0.25);
+  }
+
+  .film-play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    padding-left: 4px;
+    color: #101827;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 50%;
+    box-shadow: 0 10px 28px rgba(16, 24, 39, 0.35);
+    transform: translate(-50%, -50%);
+    transition: transform 0.2s;
+  }
+
+  .film-play:hover .film-play-icon {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+
+  .film-badge {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    z-index: 1;
+    padding: 3px 9px;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: rgba(125, 78, 34, 0.92);
+    border-radius: 5px;
+  }
+
+  .film-copy {
+    padding: 12px 16px 14px;
+  }
+
+  .film-copy h5 {
+    color: #101827;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .film-copy p {
+    margin-top: 4px;
+    color: #374151;
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .film-copy .film-basis {
+    color: #6b7280;
+    font-size: 0.76rem;
+  }
+
+  .film-copy .film-basis a {
+    color: #7d4e22;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .film-note {
+    color: #6b7280;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 640px) {
+    .film-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .film-play-icon {
+      width: 52px;
+      height: 52px;
+    }
   }
 }

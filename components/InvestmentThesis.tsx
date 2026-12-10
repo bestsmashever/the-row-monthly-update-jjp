@@ -46,6 +46,9 @@ type InvestmentThesisProps = {
     src: ImageProps['src']
   }>
   block2RetailTitle?: string
+  block2RetailMainImage?: { alt: string; src: ImageProps['src'] }
+  hideAmazonHero?: boolean
+  hideDebtMapPrimary?: boolean
 }
 
 const DEFAULT_UNDER_CONTRACT_53_ACRES_TEXT =
@@ -94,6 +97,9 @@ export default function InvestmentThesis({
   retailCoreMasterPlanContent,
   block2RetailImages,
   block2RetailTitle,
+  block2RetailMainImage,
+  hideAmazonHero = false,
+  hideDebtMapPrimary = false,
 }: InvestmentThesisProps) {
   const debtHeadingClassName =
     debtMapTone === 'neutral'
@@ -184,6 +190,7 @@ export default function InvestmentThesis({
       
       {anchors?.landSalesId ? <div id={anchors.landSalesId} className="scroll-mt-24" /> : null}
       <h3 className="section-title">{amazonSectionTitle}</h3>
+      {hideAmazonHero ? null : (
       <ChartContainer className="mb-8 sm:mb-10 md:mb-12">
         <Image
           src={amazonHeroImage}
@@ -193,6 +200,7 @@ export default function InvestmentThesis({
           loading="lazy"
         />
       </ChartContainer>
+      )}
       
       {debtMapTitle ? (
         <h4 className={debtHeadingClassName}>{debtMapTitle}</h4>
@@ -223,6 +231,8 @@ export default function InvestmentThesis({
         </div>
       ) : (
         <>
+          {hideDebtMapPrimary ? null : (
+            <>
           {debtMapPrimaryTitle ? (
             <h4 className={debtHeadingClassName}>{debtMapPrimaryTitle}</h4>
           ) : null}
@@ -237,6 +247,8 @@ export default function InvestmentThesis({
               />
             </div>
           </div>
+            </>
+          )}
 
           {debtMapSequenceContent}
 
@@ -270,7 +282,11 @@ export default function InvestmentThesis({
       )}
       
       {anchors?.block2RetailId ? <div id={anchors.block2RetailId} className="scroll-mt-24" /> : null}
-      <Block2Retail additionalImages={block2RetailImages} title={block2RetailTitle} />
+      <Block2Retail
+        additionalImages={block2RetailImages}
+        title={block2RetailTitle}
+        mainImage={block2RetailMainImage}
+      />
       
       {showMasterPlanHeading ? (
         <h3 className="section-title mt-8 sm:mt-10 md:mt-12">Master Plan</h3>
