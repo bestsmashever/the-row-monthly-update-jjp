@@ -30,7 +30,7 @@ const PARCELS: Parcel[] = [
     label: 'Amazon 2.0 (SUS1)',
     acres: 25,
     status: 'Closing targeted',
-    date: '12/17/2026',
+    date: '12/30/2026',
     color: 0xb9863f,
     css: '#b9863f',
   },

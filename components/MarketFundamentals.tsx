@@ -21,7 +21,7 @@ import teslaGigaFactoryImage from '@/public/Tesla Giga Factory.png'
 import teslaOptimusImage from '@/public/Tesla Optimus.jpg'
 import teslaRobotaxiImage from '@/public/Tesla Robotaxi.jpg'
 
-type CompanySectionCard = {
+export type CompanySectionCard = {
   title: string
   emoji?: string
   paragraphs: string[]
@@ -30,7 +30,7 @@ type CompanySectionCard = {
   useDualImages?: boolean
 }
 
-type CompanySection = {
+export type CompanySection = {
   heading: string
   cards: CompanySectionCard[]
   containerClass?: string
@@ -48,6 +48,8 @@ type MarketFundamentalsProps = {
   includeAustinSurfClub?: boolean
   includeSpaceXTerafab?: boolean
   marketContentVariant?: 'default' | 'june2026'
+  /** Replaces the built-in company sections when given. */
+  companySectionsOverride?: CompanySection[]
 }
 
 export default function MarketFundamentals({
@@ -59,6 +61,7 @@ export default function MarketFundamentals({
   includeAustinSurfClub = false,
   includeSpaceXTerafab = false,
   marketContentVariant = 'default',
+  companySectionsOverride,
 }: MarketFundamentalsProps) {
   const defaultCompanySections: CompanySection[] = [
     {
@@ -350,7 +353,8 @@ export default function MarketFundamentals({
   ]
 
   const companySections =
-    marketContentVariant === 'june2026' ? june2026CompanySections : defaultCompanySections
+    companySectionsOverride ??
+    (marketContentVariant === 'june2026' ? june2026CompanySections : defaultCompanySections)
 
   return (
     <section className="mb-8 sm:mb-10 md:mb-12">

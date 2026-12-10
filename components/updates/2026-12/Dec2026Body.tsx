@@ -3,7 +3,7 @@ import MasterPlan from '@/components/MasterPlan'
 import RetailDestination from '@/components/RetailDestination'
 import RetailCorePhasing from '@/components/RetailCorePhasing'
 import RetailCoreRendering from '@/components/RetailCoreRendering'
-import MarketFundamentals from '@/components/MarketFundamentals'
+import MarketFundamentals, { type CompanySection } from '@/components/MarketFundamentals'
 import DebtMapSequence from '@/components/updates/2026-07/DebtMapSequence'
 import LandPipeline3D from '@/components/updates/2026-12/LandPipeline3D'
 import amazonAndAeMapImage from '@/public/Amazon and AE Map_May 2026.jpg'
@@ -12,6 +12,89 @@ import theRowIcsc1Image from '@/public/The Row_ICSC_1.jpg'
 import theRowIcsc2Image from '@/public/The Row_ICSC_2.jpg'
 import theRowIcsc3Image from '@/public/The Row_ICSC_3.jpg'
 import theRowIcsc4Image from '@/public/The Row_ICSC_4.jpg'
+import abiaImage from '@/public/ABIA.png'
+import austinSurfClubImage from '@/public/Austin Surf Club.jpg'
+import samsungPlantTaylorImage from '@/public/Samsung Plant Taylor.png'
+import spaceXTerafabImage from '@/public/SpaceX Terafab Official Rendering.jpg'
+import submarketImage from '@/public/Submarket.jpg'
+import teslaOptimusImage from '@/public/Tesla Optimus.jpg'
+
+const DEC_2026_MARKET_SECTIONS: CompanySection[] = [
+  {
+    heading: 'Multifamily Fundamentals',
+    cards: [
+      {
+        title: 'Absorption Is Outrunning New Supply',
+        emoji: '📈',
+        paragraphs: [
+          'Cushman & Wakefield reports Austin multifamily vacancy at 9.0% in Q3 2026, down 80 bps from Q2 and 100 bps from a year earlier. Net absorption was 6,585 units against 5,245 units delivered, and year-to-date absorption of 17,952 units is 5.1% ahead of last year.',
+          'Effective rents averaged $1,415 per unit ($1.60 psf), down 1.9% year over year, the smallest decline since rent growth turned negative in Q2 2023. MMG puts occupancy at 90.9% and expects rents to turn positive in 2027.',
+          'Units under construction fell to 13,543, down 32% year over year, so fewer new units will compete for renters over the next two years. Del Via is leasing in this market at about $1,676 per unit.',
+        ],
+        images: [{ src: submarketImage, alt: 'Austin submarket map' }],
+      },
+    ],
+  },
+  {
+    heading: 'Semiconductor and Advanced Manufacturing',
+    cards: [
+      {
+        title: 'Samsung Taylor Starts Trial Runs Of Tesla AI5 Chips',
+        emoji: '🧪',
+        paragraphs: [
+          "In mid-September 2026, Seoul Economic Daily reported that Samsung had started trial production of Tesla's AI chips at its Taylor fab.",
+          'Samsung plans to finish mass-production verification by year-end and begin full-scale supply in 2027. That would move the Taylor campus from construction into a running fab with a growing local workforce.',
+        ],
+        images: [{ src: samsungPlantTaylorImage, alt: 'Samsung Plant Taylor' }],
+      },
+      {
+        title: 'Tesla Starts A Larger Optimus Factory At Giga Texas',
+        emoji: '🤖',
+        paragraphs: [
+          "On Tesla's Q3 2026 earnings call (October 21), the CFO said Tesla has started building an Optimus humanoid-robot factory in Austin, with much higher output than the Fremont line. Tesla did not give a capacity or an opening date.",
+          'Giga Texas, about 10 miles from The Row along SH 130, remains the largest employment anchor in eastern Travis County.',
+        ],
+        images: [{ src: teslaOptimusImage, alt: 'Tesla Optimus Robot' }],
+      },
+      {
+        title: "SpaceX Terafab And Arm Extend The Region's Chip Cluster",
+        emoji: '🚀',
+        paragraphs: [
+          'On August 6, 2026, SpaceX announced Terafab, a semiconductor fab in Grimes County with more than $16.8 billion of first-phase investment and 3,000 jobs. It is outside the Austin commuter market, but it deepens the Texas chip supply chain.',
+          'Closer to home, Arm is adding a semiconductor lab to its Austin campus (more than 320 jobs, $71 million), and SpaceX is expanding advanced packaging in Bastrop (more than 400 jobs, $280 million).',
+        ],
+        images: [{ src: spaceXTerafabImage, alt: 'Official rendering of the SpaceX Terafab campus' }],
+      },
+    ],
+  },
+  {
+    heading: 'Aviation & Civic Infrastructure',
+    cards: [
+      {
+        title: 'AUS Concourse B Moves Toward Construction',
+        emoji: '🛫',
+        paragraphs: [
+          'Concourse B is the centerpiece of the multi-billion-dollar Journey With AUS program: 26 gates, with 18 for Southwest, 5 for United and 3 common-use domestic gates. The airline agreements that fund it took effect on January 1, 2026.',
+          'In June 2026 the FAA awarded AUS a $90 million grant for Concourse B, the largest competitive grant in the airport\'s history. Southwest is also adding a full crew base at AUS with 2,000 new jobs. The airport is about 4 miles from The Row.',
+        ],
+        images: [{ src: abiaImage, alt: 'Austin-Bergstrom International Airport' }],
+      },
+    ],
+  },
+  {
+    heading: 'Austin Surf Club',
+    cards: [
+      {
+        title: 'Lifestyle-Led Residential Demand Near Del Valle',
+        paragraphs: [
+          'Discovery Land Company describes Austin Surf Club as a Kelly Slater partnership built around a roughly 2,200-foot surf basin and private-club residential amenities, about 3 to 5 miles from The Row.',
+          'Third-party reporting indicates more than 140 residential units and strong private membership demand; we treat pricing and buyer details as market color rather than underwriting-grade evidence.',
+        ],
+        images: [{ src: austinSurfClubImage, alt: 'Austin Surf Club' }],
+      },
+    ],
+  },
+]
 
 function KeyIndicatorCard({
   value,
@@ -35,9 +118,9 @@ function ExecutiveSummary() {
   const summaryItems = [
     {
       label: 'Amazon Closings',
-      value: '12/15 · 12/17',
+      value: '12/15 · 12/30',
       detail:
-        'Amazon 1.0 (53 ac) targeted for 12/15 with the Prosperity refinance; Amazon 2.0 (25 ac) for 12/17.',
+        'Amazon 1.0 (53 ac) targeted for 12/15 with the Prosperity refinance; Amazon 2.0 (25 ac) for 12/30.',
     },
     {
       label: 'Block 1 Repurchase',
@@ -63,7 +146,7 @@ function ExecutiveSummary() {
       <div className="executive-summary-copy">
         <h2>December Executive Summary</h2>
         <p>
-          The two Amazon closings are set for mid-December. After they close, the
+          The two Amazon closings are set for 12/15 and 12/30. After they close, the
           focus moves to the Block 1 repurchase, Block 2 capitalization and the
           Austin Energy sale.
         </p>
@@ -168,7 +251,7 @@ export default function Dec2026Body() {
           </>
         }
         additional25AcresLoiLabel="2.0 Closing (25 Acres)"
-        additional25AcresLoiText="The Amazon 2.0 (SUS1) documents mirror Amazon 1.0. Closing is targeted for 12/17/2026."
+        additional25AcresLoiText="The Amazon 2.0 (SUS1) documents mirror Amazon 1.0. Closing is targeted for 12/30/2026."
         delViaSummaryLabel="Del Via Lease-Up "
         delViaSummaryText="As of 12/6/2026, Occupied 80.78% | Leased 84.36%; Market Rent: $2.04/sf | $1,676/unit (Yardi Box Score). Leased is up from 71.33% on 8/2/2026."
       />
@@ -200,29 +283,35 @@ export default function Dec2026Body() {
         }}
         austinMarketTitle="Austin Market"
         variant="agora"
-        includeAustinSurfClub
-        includeSpaceXTerafab
-        marketContentVariant="june2026"
+        companySectionsOverride={DEC_2026_MARKET_SECTIONS}
         beforeAustinMarketContent={
           <>
             <p className="report-lede market-lede">
-              Recent announcements and active projects point to a broader demand base
-              across Austin: aviation jobs at AUS, semiconductor investment east and
-              north of the city, life sciences expansion, and grid infrastructure are
-              all adding institutional capital and skilled employment to the region.
+              Austin multifamily is past the supply peak. In Q3 2026 the metro
+              absorbed more units than it delivered, vacancy fell to a three-year
+              low, and the yearly rent decline was the smallest since 2023. The
+              pipeline is shrinking, and new chip and robotics capacity east and
+              north of the city continues to add employers.
             </p>
 
             <div id="key-indicators" className="scroll-mt-24" />
             <h4 className="report-subtitle report-subtitle--compact">Key Indicators</h4>
 
             <div className="market-indicator-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-              <KeyIndicatorCard value="2,000" label="Southwest AUS crew-base jobs" context="New pilot and flight-attendant base" />
-              <KeyIndicatorCard value="26 gates" label="AUS Concourse B" context="New midfield concourse capacity" />
-              <KeyIndicatorCard value="$71M" label="Arm Austin investment" context="320+ semiconductor lab jobs" />
-              <KeyIndicatorCard value="$280M" label="SpaceX Bastrop investment" context="400+ advanced-packaging jobs" />
-              <KeyIndicatorCard value="40 MW" label="Austin Energy storage" context="Base Power residential batteries" />
-              <KeyIndicatorCard value="200" label="Rare-disease genomics jobs" context="3billion US, $8.1M lab" />
+              <KeyIndicatorCard value="9.0%" label="Austin MF vacancy, Q3 2026" context="Down 100 bps YoY (Cushman & Wakefield)" />
+              <KeyIndicatorCard value="6,585" label="Q3 net absorption (units)" context="vs. 5,245 units delivered (Cushman & Wakefield)" />
+              <KeyIndicatorCard value="13,543" label="Units under construction" context="Down 32% YoY (Cushman & Wakefield)" />
+              <KeyIndicatorCard value="-1.9%" label="Effective rent, YoY" context="$1,415/unit; smallest decline since Q2 2023" />
+              <KeyIndicatorCard value="15,100" label="Jobs added, 12 mo. to Sep 2026" context="Unemployment 3.7% (Opportunity Austin)" />
+              <KeyIndicatorCard value="26 gates" label="AUS Concourse B" context="Backed by a $90M FAA grant (June 2026)" />
             </div>
+            <p className="market-source-note">
+              Sources: Cushman &amp; Wakefield Austin Multifamily MarketBeat Q3 2026;
+              MMG Austin Q3 2026 Market Report; Opportunity Austin Monthly Economic
+              Indicators (Nov. 12, 2026); Seoul Economic Daily (Sep. 16, 2026); Tesla
+              Q3 2026 earnings call (Oct. 21, 2026); City of Austin; Office of the
+              Texas Governor. Broker figures differ by market definition.
+            </p>
           </>
         }
       />
